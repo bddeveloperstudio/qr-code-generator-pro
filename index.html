@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkGen Pro — All-in-One Link Generator | BD developer.com</title>
+  <meta name="description" content="Free WhatsApp Link Generator, QR Code Maker, UTM Builder, and Direct Call/Email Link Generator by BD developer.com." />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">🔗</span>
+        <div>
+          <h1>LinkGen <span class="badge">PRO</span></h1>
+          <p class="brand-sub">Powered by <strong>BD developer.com</strong></p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Secondary navigation">
+        <button type="button" data-modal="aboutModal">About</button>
+        <button type="button" data-modal="privacyModal">Privacy Policy</button>
+        <button type="button" data-modal="termsModal">Terms</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot">
+      <span>Advertisement Space (728×90 Responsive AdSense Banner)</span>
+    </div>
+  </div>
+
+  <main class="container main-wrapper">
+    <div class="tabs" role="tablist" aria-label="Link generator tools">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="whatsapp">💬 WhatsApp Link</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="qr">📱 QR Code</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="utm">📊 UTM Builder</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="contact">📞 Call &amp; Email</button>
+    </div>
+
+    <div class="tool-card">
+      <!-- 1. WhatsApp Link -->
+      <section id="whatsapp" class="tab-content active" role="tabpanel">
+        <h2>WhatsApp Direct Link Generator</h2>
+        <p class="desc">নম্বর সেভ না করেই সরাসরি হোয়াটসঅ্যাপে মেসেজ পাঠানোর লিংক তৈরি করুন।</p>
+
+        <div class="form-group">
+          <label for="waPhone">ফোন নম্বর (কান্ট্রি কোডসহ, ৮–১৫ ডিজিট, যেমন: 8801712345678)</label>
+          <input type="tel" id="waPhone" inputmode="numeric" autocomplete="off" placeholder="8801712345678" />
+        </div>
+        <div class="form-group">
+          <label for="waMsg">প্রি-ফিল্ড মেসেজ (ঐচ্ছিক)</label>
+          <textarea id="waMsg" rows="3" autocomplete="off" placeholder="আসসালামু আলাইকুম, আমি আপনার সার্ভিস সম্পর্কে জানতে চাই..."></textarea>
+        </div>
+        <button class="btn-primary" type="button" id="btnWa">WhatsApp লিংক তৈরি করুন</button>
+      </section>
+
+      <!-- 2. QR Code -->
+      <section id="qr" class="tab-content" role="tabpanel">
+        <h2>Instant QR Code Generator</h2>
+        <p class="desc">যেকোনো ওয়েবসাইট লিংক, টেক্সট বা নম্বরের জন্য হাই-কোয়ালিটি QR কোড বানান।</p>
+
+        <div class="form-group">
+          <label for="qrText">লিংক বা টেক্সট লিখুন</label>
+          <input type="text" id="qrText" autocomplete="off" placeholder="https://bddeveloper.com" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="qrColor">QR কালার</label>
+            <input type="color" id="qrColor" value="#0f172a" />
+          </div>
+          <div class="form-group">
+            <label for="qrBg">ব্যাকগ্রাউন্ড কালার</label>
+            <input type="color" id="qrBg" value="#ffffff" />
+          </div>
+        </div>
+        <button class="btn-primary" type="button" id="btnQr">QR Code তৈরি করুন</button>
+
+        <div id="qrResultBox" class="qr-output hidden">
+          <div id="qrcode" aria-live="polite"></div>
+          <button class="btn-secondary" type="button" id="btnQrDownload">⬇️ QR Code ডাউনলোড করুন (PNG)</button>
+        </div>
+      </section>
+
+      <!-- 3. UTM Builder -->
+      <section id="utm" class="tab-content" role="tabpanel">
+        <h2>UTM Campaign Link Builder</h2>
+        <p class="desc">Facebook, YouTube বা Google Ads-এর ট্রাফিক ট্র্যাক করার জন্য HTTPS UTM লিংক তৈরি করুন।</p>
+
+        <div class="form-group">
+          <label for="utmUrl">মূল ওয়েবসাইট URL *</label>
+          <input type="url" id="utmUrl" autocomplete="off" placeholder="https://example.com/offer" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="utmSource">Campaign Source * (যেমন: facebook, google)</label>
+            <input type="text" id="utmSource" autocomplete="off" placeholder="facebook" />
+          </div>
+          <div class="form-group">
+            <label for="utmMedium">Campaign Medium * (যেমন: cpc, banner, post)</label>
+            <input type="text" id="utmMedium" autocomplete="off" placeholder="social" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="utmName">Campaign Name (যেমন: eid_sale)</label>
+          <input type="text" id="utmName" autocomplete="off" placeholder="promo_2026" />
+        </div>
+        <button class="btn-primary" type="button" id="btnUtm">UTM লিংক তৈরি করুন</button>
+      </section>
+
+      <!-- 4. Contact Link -->
+      <section id="contact" class="tab-content" role="tabpanel">
+        <h2>Direct Call &amp; Email Link Generator</h2>
+        <p class="desc">এক ক্লিকে ফোন কল বা ইমেইল ওপেন করার নিরাপদ লিংক তৈরি করুন।</p>
+
+        <div class="form-group">
+          <label for="contactType">লিংকের ধরন নির্বাচন করুন</label>
+          <select id="contactType">
+            <option value="tel">📞 Direct Phone Call (tel:)</option>
+            <option value="mailto">✉️ Direct Email (mailto:)</option>
+          </select>
+        </div>
+
+        <div id="telField" class="form-group">
+          <label for="callNumber">ফোন নম্বর</label>
+          <input type="tel" id="callNumber" inputmode="tel" autocomplete="off" placeholder="+8801712345678" />
+        </div>
+
+        <div id="mailFields" class="hidden">
+          <div class="form-group">
+            <label for="mailTo">ইমেইল অ্যাড্রেস</label>
+            <input type="email" id="mailTo" autocomplete="off" placeholder="contact@bddeveloper.com" />
+          </div>
+          <div class="form-group">
+            <label for="mailSub">ইমেইল সাবজেক্ট (ঐচ্ছিক)</label>
+            <input type="text" id="mailSub" autocomplete="off" placeholder="Business Inquiry" />
+          </div>
+        </div>
+        <button class="btn-primary" type="button" id="btnContact">লিংক তৈরি করুন</button>
+      </section>
+
+      <!-- Shared Output -->
+      <div id="resultContainer" class="result-box hidden">
+        <label for="finalLink">আপনার তৈরি করা লিংক:</label>
+        <div class="copy-group">
+          <input type="text" id="finalLink" readonly />
+          <button class="btn-copy" type="button" id="btnCopy">📋 Copy</button>
+          <a id="testLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-test">🔗 Test</a>
+        </div>
+        <p id="copyStatus" class="status-text" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="ad-slot">
+      <span>Advertisement Space (In-Article / Multiplex AdSense Unit)</span>
+    </div>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <h3>⚡ ১০০% ফ্রি এবং ফাস্ট</h3>
+        <p>আমাদের টুলসগুলো সরাসরি আপনার ব্রাউজারে কাজ করে। কোনো ডেটা সার্ভারে সেভ হয় না, তাই আপনার প্রাইভেসি থাকে সম্পূর্ণ সুরক্ষিত।</p>
+      </div>
+      <div class="info-card">
+        <h3>📈 মার্কেটিংয়ের জন্য সেরা</h3>
+        <p>সোশ্যাল মিডিয়া মার্কেটার, ইউটিউবার এবং বিজনেস ওনারদের জন্য কাস্টম হোয়াটসঅ্যাপ ও UTM লিংক কাস্টমার এনগেজমেন্ট বাড়াতে সাহায্য করে।</p>
+      </div>
+      <div class="info-card">
+        <h3>🎨 কাস্টম QR কোড</h3>
+        <p>আপনার ব্র্যান্ডের কালারের সাথে মিলিয়ে হাই-রেজোলিউশন QR কোড তৈরি করুন এবং ভিজিটিং কার্ড বা পোস্টারে ব্যবহার করুন।</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>BD developer.com</strong> | All Rights Reserved.</p>
+      <p class="footer-sub">Developed with ❤️ for Creators &amp; Marketers</p>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="aboutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-content">
+      <button class="close-btn" type="button" data-close="aboutModal" aria-label="Close modal">&times;</button>
+      <h2 id="aboutTitle">About Us</h2>
+      <p>Welcome to <strong>LinkGen Pro</strong>, a free web utility platform developed and maintained by <strong>BD developer.com</strong>. Our mission is to provide fast, secure, and user-friendly digital tools for developers, digital marketers, and everyday internet users.</p>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-content">
+      <button class="close-btn" type="button" data-close="privacyModal" aria-label="Close modal">&times;</button>
+      <h2 id="privacyTitle">Privacy Policy</h2>
+      <p>At <strong>BD developer.com</strong>, your privacy is our top priority. All links and QR codes generated on this website are processed locally inside your browser. We do not store, log, or share any phone numbers, URLs, or personal data you input. Third-party vendors, including Google AdSense, may use cookies to serve ads based on your prior visits.</p>
+    </div>
+  </div>
+
+  <div id="termsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-content">
+      <button class="close-btn" type="button" data-close="termsModal" aria-label="Close modal">&times;</button>
+      <h2 id="termsTitle">Terms of Service</h2>
+      <p>By using LinkGen Pro by <strong>BD developer.com</strong>, you agree not to use generated links or QR codes for spam, phishing, or illegal activities. This service is provided "as is" without warranties of any kind.</p>
+    </div>
+  </div>
+</body>
+</html>
